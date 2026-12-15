@@ -1,0 +1,27 @@
+<a routerLink="/products">Back to products</a>
+
+@if (product(); as item) {
+  <h2>{{ item.name }}</h2>
+  @if (item.imageUrl) {
+    <img class="product-photo" [src]="item.imageUrl" [alt]="item.name" width="360" height="360">
+  }
+  <p>{{ item.description }}</p>
+  <p>Category: {{ item.category }}</p>
+  <p>Color: {{ item.color }}</p>
+  <p>Price: {{ salePrice(item) | number:'1.2-3' }} JOD</p>
+
+  @if (item.discountPercent > 0) {
+    <p>Original price: {{ item.price | number:'1.2-3' }} JOD ({{ item.discountPercent }}% off)</p>
+  }
+
+  @if (item.available) {
+    <p>In stock</p>
+    <button type="button" (click)="cart.add(item)">Add to cart</button>
+  } @else {
+    <p>Out of stock</p>
+  }
+} @else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  <p>Loading product…</p>
+}

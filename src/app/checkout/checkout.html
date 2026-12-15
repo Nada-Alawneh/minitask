@@ -1,0 +1,15 @@
+<h1>Checkout</h1>
+
+@if (cart.items().length === 0) {
+  <p>Add a product to your cart before checking out.</p>
+  <a routerLink="/products">Browse products</a>
+} @else {
+  <h2>Order summary</h2>
+  <ul>
+    @for (item of cart.items(); track cart.key(item.product)) {
+      <li>{{ item.product.name }} × {{ item.quantity }}</li>
+    }
+  </ul>
+  <p><strong>Total: {{ cart.total() | number:'1.2-3' }} JOD</strong></p>
+  <p><a routerLink="/cart">Back to cart</a></p>
+}

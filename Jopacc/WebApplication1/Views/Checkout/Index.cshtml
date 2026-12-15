@@ -1,0 +1,50 @@
+@model CheckoutResult
+@{
+    Layout = null;
+}
+
+
+@* 
+<label for="amount">Amount (JOD)</label>
+<input id="amount" name="amount" type="number" ...>
+<button type="submit">Send test payment</button> *@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JoPACC Sandbox</title>
+</head>
+<body>
+    <main>
+        <h1>JoPACC Sandbox</h1>
+        <p>Enter the order total from the store's Checkout page. This is a test payment.</p>
+
+        <form method="post" action="@Url.Action("Start", "Checkout")">
+            @Html.AntiForgeryToken()
+            <label for="amount">Amount (JOD)</label>
+            <input id="amount" name="amount" type="number" min="0.001" step="0.001"
+                   value="@Model.Amount" required>
+            <button type="submit">Send test payment</button>
+        </form>
+
+        @if (Model.Error != null)
+        {
+            <p role="alert">@Model.Error</p>
+        }
+
+        @if (Model.Status != null)
+        {
+            <section aria-label="Test result">
+                <h2>Test result</h2>
+                <p>Amount <bdi>@Model.Amount JOD</bdi></p>
+                <p>Payment status <strong><bdi>@Model.Status</bdi></strong></p>
+                <p>Reference <bdi>@Model.MessageId</bdi></p>
+            </section>
+        }
+    </main>
+</body>
+</html>

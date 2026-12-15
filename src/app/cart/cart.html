@@ -1,0 +1,28 @@
+<h2>Shopping Cart</h2>
+
+@if (cart.items().length === 0) {
+  <p>Your cart is empty.</p>
+  <a routerLink="/products">Browse products</a>
+} @else {
+  <ul>
+    @for (item of cart.items(); track cart.key(item.product)) {
+      <li>
+        <a [routerLink]="['/products', item.product.category, item.product.id]">{{ item.product.name }}</a>
+        <p>{{ salePrice(item.product) | number:'1.2-3' }} JOD each</p>
+        <p>
+          <button type="button" [disabled]="item.quantity === 1"
+            [attr.aria-label]="'Decrease quantity of ' + item.product.name"
+            (click)="cart.setQuantity(item.product, item.quantity - 1)">−</button>
+          Quantity: {{ item.quantity }}
+          <button type="button" [attr.aria-label]="'Increase quantity of ' + item.product.name"
+            (click)="cart.setQuantity(item.product, item.quantity + 1)">+</button>
+          <button type="button" [attr.aria-label]="'Remove ' + item.product.name"
+            (click)="cart.remove(item.product)">Remove</button>
+        </p>
+      </li>
+    }
+  </ul>
+
+  <p><strong>Total: {{ cart.total() | number:'1.2-3' }} JOD</strong></p>
+  <a routerLink="/checkout">Go to checkout</a>
+}

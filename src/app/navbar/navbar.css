@@ -1,0 +1,9 @@
+header {
+  background: #fffaf7;
+  border-block: 1px solid #eddfd7;
+}
+
+a.active {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

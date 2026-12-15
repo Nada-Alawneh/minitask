@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fffdfb;
+  color: #34262a;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+a {
+  color: #753e50;
+}
+
+.site-width {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.site-bar-content,
+.site-bar-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.site-bar-content {
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.site-bar-links a,
+.store-name {
+  text-decoration: none;
+}
+
+.store-name {
+  color: #34262a;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.site-bar-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+button {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #753e50;
+  border-radius: 0.5rem;
+  background: #753e50;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #613241;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+select,
+input {
+  max-width: 100%;
+  font: inherit;
+}
+
+.product-photo {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}

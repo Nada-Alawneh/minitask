@@ -1,0 +1,93 @@
+@let shownProducts = visibleProducts;
+<h1>Products ({{ shownProducts.length }})</h1>
+
+<fieldset class="product-filters">
+  <legend>Search and filter products</legend>
+
+  <label>
+    Search by name
+    <input type="search" [(ngModel)]="search">
+  </label>
+
+  <label>
+    Category
+    <select [ngModel]="category()" (ngModelChange)="category.set($event)">
+      <option value="">All categories</option>
+      <option value="makeup">Makeup</option>
+      <option value="skincare">Skincare</option>
+    </select>
+  </label>
+
+  <label>
+    Color
+    <select [(ngModel)]="color">
+      <option value="">All colors</option>
+      @for (option of colors; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Minimum price (JOD)
+    <input type="number" min="0" step="0.001" [(ngModel)]="minimumPrice">
+  </label>
+
+  <label>
+    Maximum price (JOD)
+    <input type="number" min="0" step="0.001" [(ngModel)]="maximumPrice">
+  </label>
+
+  <label><input type="checkbox" [(ngModel)]="availableOnly"> Available only</label>
+  <label><input type="checkbox" [(ngModel)]="discountedOnly"> Discounted only</label>
+
+  <label>
+    Sort by price
+    <select [(ngModel)]="sortOrder">
+      <option value="">Default</option>
+      <option value="low">Lowest to highest</option>
+      <option value="high">Highest to lowest</option>
+    </select>
+  </label>
+</fieldset>
+
+@if (loadError()) {
+  <p>Some products could not be loaded. Refresh the page to try again.</p>
+}
+
+@if (pendingRequests() > 0) {
+  <p>Loading products…</p>
+}
+
+@if (invalidPriceRange) {
+  <p>Enter a valid price range, with a minimum no greater than the maximum.</p>
+} @else if (pendingRequests() === 0 && !loadError() && shownProducts.length === 0) {
+  <p>No products match these filters.</p>
+}
+
+<div class="product-grid">
+  @for (product of shownProducts; track product.category + '/' + product.id) {
+    <article class="product-card">
+      @if (product.imageUrl) {
+        <img [src]="product.imageUrl" [alt]="product.name" width="720" height="720" loading="lazy">
+      }
+      <div class="card-content">
+        <h2><a [routerLink]="['/products', product.category, product.id]">{{ product.name }}</a></h2>
+        <p class="product-price">
+          <strong>{{ salePrice(product) | number:'1.2-3' }} JOD</strong>
+          @if (product.discountPercent > 0) {
+            <del>{{ product.price | number:'1.2-3' }} JOD</del>
+          }
+        </p>
+        <div class="card-action">
+          @if (product.available) {
+            <button type="button" (click)="cart.add(product)"
+              [attr.aria-label]="'Add ' + product.name + ' to cart'">Add to cart</button>
+          } @else {
+            <span>Out of stock</span>
+          }
+        </div>
+      </div>
+    </article>
+  }
+</div>
